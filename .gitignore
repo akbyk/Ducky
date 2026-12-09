@@ -1,0 +1,13 @@
+
+# secrets
+secrets.h
+
+# duck art
+ducky_ino/duck.h
+ducky_ino/sprites.h
+
+# IDE and build output
+.idea/
+*.iml
+.vscode/
+target/
