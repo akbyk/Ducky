@@ -407,7 +407,7 @@ void drawInfo() {
       int w = (strlen(buf) + 2) * 18;                       // digits + degree sign + C
       oled.setCursor(max(0, 64 - w / 2), 20);
       oled.print(buf);
-      oled.write(247);                                      // degree sign (needs cp437 mode)
+      oled.write(248);                                      // degree sign in the cp437 font (247 is the "≈" sign)
       oled.print("C");
       snprintf(buf, sizeof(buf), "humidity %.0f%%", humidity);
       centerText(buf, 1, 54);
@@ -783,7 +783,7 @@ void setup() {
   if (!oledOk) Serial.println("OLED not found");
   oled.setRotation(2);              // move to tft.setRotation(2) if you flipped the round one
   oled.setTextColor(SSD1306_WHITE);
-  oled.cp437(true);                 // so write(247) draws a degree sign
+  oled.cp437(true);                 // so write(248) draws a degree sign
   dht.begin();
   showBubble("...", 0);
 
