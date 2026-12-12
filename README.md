@@ -5,8 +5,8 @@
   &nbsp;&nbsp;
   <img src="docs/oled-screens.gif" width="404" alt="The OLED cycling through clock, temperature, study time and a commit cheer">
 </p>
-
-<!-- TODO: your intro: what the duck is for and why you built it -->
+Sometimes we all need to speak to ourselves to understand our own code so why not have a little friend to accompany us? Ducky is the perfect electronics project to be with you! It listens to you, cheers on you and keeps track on your studying!  
+<p></p>
 
 **Tech stack:** an ESP32 running Arduino C++ firmware (FreeRTOS tasks, SPI and I2C displays and sensors, over-the-air updates) talks over WiFi to a Java 21 / Spring Boot app that does offline speech recognition with Vosk and serves a REST API and web dashboard. The two find each other automatically with UDP discovery, and the project integrates Adafruit IO (IoT temperature feed), the Todoist API and git hooks.
 
@@ -99,10 +99,7 @@ Speech recognition runs on the laptop (offline, with Vosk), so only short comman
 
 ## Build your own
 
-<!-- TODO: breadboard photo. Save it as docs/breadboard.jpg, then delete the two comment markers around the line below. -->
-<!--
 <p align="center"><img src="docs/breadboard.jpg" width="600" alt="Ducky wired up on a breadboard"></p>
--->
 
 ### Parts
 
