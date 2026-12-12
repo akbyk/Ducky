@@ -1,13 +1,16 @@
 
 # secrets
 secrets.h
-
-# duck art
-ducky_ino/duck.h
-ducky_ino/sprites.h
+ducky_ino/aio_secrets.h
+ducky-app/local.properties
 
 # IDE and build output
 .idea/
 *.iml
 .vscode/
 target/
+
+# speech model (download separately) and personal study data
+ducky-app/models/
+ducky-app/study-*.*
+

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Tells the duck you made a commit. Runs in the background, so git never waits for it,
+# and does nothing if the duck app isn't running.
+
+gitdir="$(git rev-parse --git-dir)"
+
+# no cheering for every commit a rebase replays
+if [ ! -d "$gitdir/rebase-merge" ] && [ ! -d "$gitdir/rebase-apply" ]; then
+  repo="$(basename "$(git rev-parse --show-toplevel)")"
+  msg="$(git log -1 --pretty=%s)"
+  ( curl -s -m 2 -X POST "http://localhost:8080/api/git" \
+      --data-urlencode "kind=commit" \
+      --data-urlencode "repo=$repo" \
+      --data-urlencode "message=$msg" </dev/null >/dev/null 2>&1 & )
+fi
+
+# when installed globally (core.hooksPath), still run the repo's own post-commit hook if it has one
+here="$(cd "$(dirname "$0")" && pwd)"
+own="$gitdir/hooks/post-commit"
+if [ -x "$own" ] && [ "$(cd "$gitdir/hooks" && pwd)" != "$here" ]; then
+  "$own" "$@"
+fi
+exit 0

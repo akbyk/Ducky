@@ -1,0 +1,18 @@
+#!/bin/sh
+# Tells the duck you're pushing. Git has no "after push" hook, so this fires just before it.
+# It never blocks or fails the push.
+
+gitdir="$(git rev-parse --git-dir)"
+repo="$(basename "$(git rev-parse --show-toplevel)")"
+( curl -s -m 2 -X POST "http://localhost:8080/api/git" \
+    --data-urlencode "kind=push" \
+    --data-urlencode "repo=$repo" </dev/null >/dev/null 2>&1 & )
+
+# when installed globally (core.hooksPath), still run the repo's own pre-push hook if it has one;
+# its answer decides the push, exactly as before
+here="$(cd "$(dirname "$0")" && pwd)"
+own="$gitdir/hooks/pre-push"
+if [ -x "$own" ] && [ "$(cd "$gitdir/hooks" && pwd)" != "$here" ]; then
+  exec "$own" "$@"
+fi
+exit 0
